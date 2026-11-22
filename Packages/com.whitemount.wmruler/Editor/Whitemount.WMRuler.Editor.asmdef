@@ -1,7 +1,0 @@
-{
-  "name": "Whitemount.WMRuler.Editor",
-  "rootNamespace": "Whitemount.WMRuler.Editor",
-  "references": [],
-  "includePlatforms": ["Editor"],
-  "allowUnsafeCode": false
-}
