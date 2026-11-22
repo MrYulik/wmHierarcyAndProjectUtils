@@ -1,11 +1,11 @@
 # wmFolderColors
 
-Цвета и градиенты для папок Project, цветные группы в Hierarchy. Unity 6.6.
+Colors and gradients for Project folders, plus colored folder groups in Hierarchy. Requires Unity 6.6.
 
-## Использование
+## Use
 
-- **Project:** наведите курсор на папку в `Assets`, нажмите цветной индикатор и выберите цвет. **Custom gradient...** открывает редактор градиента.
-- **Hierarchy:** используйте **GameObject → Create Hierarchy Folder** или **Group Selection in Folder**. Цвет меняется индикатором справа; рядом показано число объектов в группе.
-- **Reset** убирает окраску. Пометки групп и цвета сохраняются в `ProjectSettings/WMHierarchyFolders.asset`, цвета Project — в `ProjectSettings/WMFolderColors.asset`.
+- **Project:** hover over a folder in `Assets`, click the color button, and choose a swatch. **Custom gradient...** opens the gradient editor.
+- **Hierarchy:** use **GameObject → Create Hierarchy Folder** or **Group Selection in Folder**. Choose a color with the button on the folder row. The badge beside it counts regular GameObjects in the group, including nested groups but excluding the folder GameObjects.
+- **Reset** removes a Project folder color; **Reset color** removes a Hierarchy folder color. Project colors are stored in `ProjectSettings/WMFolderColors.asset`, and Hierarchy folder data is stored in `ProjectSettings/WMHierarchyFolders.asset`.
 
-Скриншоты и инструкция по установке: https://github.com/MrYulik/wmHierarcyAndProjectUtils
+Screenshots and installation instructions: https://github.com/MrYulik/wmHierarcyAndProjectUtils

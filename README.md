@@ -1,33 +1,35 @@
 # wmFolderColors
 
-Цветные папки в **Project** и группы в **Hierarchy** для Unity 6.6.
+Color folders in **Project** and organize scene objects with colored groups in **Hierarchy**. Requires Unity 6.6.
 
-![Папки Project в Unity](docs/images/project-folders.png)
+![Colored Project folders in Unity](docs/images/project-folders.png)
 
-## Установка
+## Install
 
-В Unity откройте **Window → Package Management → Package Manager**, нажмите **+ → Install package from git URL...** и вставьте:
+In Unity, open **Window → Package Management → Package Manager**, choose **+ → Install package from git URL...**, and paste:
 
 ```text
 https://github.com/MrYulik/wmHierarcyAndProjectUtils.git?path=/Packages/com.whitemount.wmfoldercolors
 ```
 
-## Project
+## Project folders
 
-Наведите курсор на папку внутри `Assets`, нажмите точку выбора цвета и выберите цвет или градиент.
+Hover over a folder under `Assets`, click the color button, and choose a solid color or gradient.
 
-![Быстрая палитра](docs/images/quick-palette.png)
+![Quick color palette](docs/images/quick-palette.png)
 
-Для своих цветов нажмите **Custom gradient...** или откройте **Tools → Whitemount → wmFolderColors → Palette...**. Выберите тип заливки, два цвета и нажмите **Apply color**.
+For custom colors, click **Custom gradient...** or open **Tools → Whitemount → wmFolderColors → Palette...**. Choose a fill, set the colors, and click **Apply color**.
 
-![Редактор градиента](docs/images/gradient-editor.png)
+![Custom gradient editor](docs/images/gradient-editor.png)
 
-## Hierarchy
+## Hierarchy folders
 
-- **GameObject → Create Hierarchy Folder** создаёт группу с иконкой папки.
-- **GameObject → Group Selection in Folder** помещает выделенные объекты в новую группу.
-- Нажмите цветной индикатор справа от группы, чтобы изменить её цвет. Число рядом показывает объекты внутри, в том числе во вложенных группах; сами папки не считаются.
+![Colored Hierarchy folders and their object counts](docs/images/hierarchy-folders.png)
 
-Цвета хранятся в `ProjectSettings/WMFolderColors.asset` и `ProjectSettings/WMHierarchyFolders.asset`. Чтобы передать их другим участникам проекта, добавьте эти файлы в Git.
+- **GameObject → Create Hierarchy Folder** creates an empty folder group.
+- **GameObject → Group Selection in Folder** wraps selected objects in a folder group.
+- Click the color button on a folder row to choose a color or gradient. The number beside it counts regular GameObjects in the group, including objects in nested folders. Folder GameObjects themselves are excluded.
 
-[Лицензия MIT](LICENSE).
+Colors are stored in `ProjectSettings/WMFolderColors.asset` and `ProjectSettings/WMHierarchyFolders.asset`. Commit these files to share colors with your team.
+
+[MIT License](LICENSE).
