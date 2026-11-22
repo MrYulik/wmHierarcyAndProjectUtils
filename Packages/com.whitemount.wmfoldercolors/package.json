@@ -1,0 +1,10 @@
+{
+  "name": "com.whitemount.wmfoldercolors",
+  "version": "1.3.4",
+  "displayName": "wmFolderColors",
+  "description": "Color Project folders and component-free Hierarchy groups.",
+  "unity": "6000.6",
+  "author": {
+    "name": "Whitemount Studio"
+  }
+}

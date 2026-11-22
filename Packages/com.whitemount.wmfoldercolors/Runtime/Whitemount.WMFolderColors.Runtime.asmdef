@@ -1,0 +1,6 @@
+{
+  "name": "Whitemount.WMFolderColors.Runtime",
+  "rootNamespace": "Whitemount.WMFolderColors",
+  "references": [],
+  "allowUnsafeCode": false
+}

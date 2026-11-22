@@ -1,0 +1,10 @@
+{
+  "name": "com.whitemount.wmautosave",
+  "version": "0.2.0",
+  "displayName": "wmAutoSave",
+  "description": "Automatic scene checkpoints and crash recovery for the Unity Editor.",
+  "unity": "6000.0",
+  "author": {
+    "name": "Whitemount Studio"
+  }
+}

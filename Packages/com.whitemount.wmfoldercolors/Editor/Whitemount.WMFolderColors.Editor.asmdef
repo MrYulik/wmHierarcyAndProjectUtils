@@ -1,0 +1,7 @@
+{
+  "name": "Whitemount.WMFolderColors.Editor",
+  "rootNamespace": "Whitemount.WMFolderColors.Editor",
+  "references": ["Whitemount.WMFolderColors.Runtime"],
+  "includePlatforms": ["Editor"],
+  "allowUnsafeCode": false
+}

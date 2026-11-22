@@ -1,0 +1,16 @@
+{
+  "name": "Whitemount.WMAutoSave.Editor",
+  "rootNamespace": "Whitemount.WMAutoSave.Editor",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
