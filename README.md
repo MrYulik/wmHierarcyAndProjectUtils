@@ -1,16 +1,19 @@
-# wmFolderColors
+# Whitemount Unity editor tools
 
-Color folders in **Project** and organize scene objects with colored groups in **Hierarchy**. Requires Unity 6.6.
-
-![Colored Project folders in Unity](docs/images/project-folders.png)
+Color folders in **Project** and **Hierarchy**, and measure distances in **Scene View**. Requires Unity 6.6.
 
 ## Install
 
-In Unity, open **Window → Package Management → Package Manager**, choose **+ → Install package from git URL...**, and paste:
+Use **Window → Package Management → Package Manager → + → Install package from git URL...**. Install either tool with its URL:
 
 ```text
 https://github.com/MrYulik/wmHierarcyAndProjectUtils.git?path=/Packages/com.whitemount.wmfoldercolors
+https://github.com/MrYulik/wmHierarcyAndProjectUtils.git?path=/Packages/com.whitemount.wmruler
 ```
+
+## wmFolderColors
+
+![Colored Project folders in Unity](docs/images/project-folders.png)
 
 ## Project folders
 
@@ -31,5 +34,9 @@ For custom colors, click **Custom gradient...** or open **Tools → Whitemount �
 - Click the color button on a folder row to choose a color or gradient. The number beside it counts regular GameObjects in the group, including objects in nested folders. Folder GameObjects themselves are excluded.
 
 Colors are stored in `ProjectSettings/WMFolderColors.asset` and `ProjectSettings/WMHierarchyFolders.asset`. Commit these files to share colors with your team.
+
+## wmRuler
+
+Open the **wmRuler** overlay in Scene View and click **Measure**. Click two points to see their distance; press **Esc** to exit. When **Show move distance** is enabled, moving a selected object shows how far it traveled. Set **Meters / unit** in the overlay if your scale differs from one meter per Unity unit.
 
 [MIT License](LICENSE).

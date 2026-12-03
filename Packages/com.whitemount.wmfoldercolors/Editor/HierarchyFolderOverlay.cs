@@ -40,13 +40,41 @@ namespace Whitemount.WMFolderColors.Editor
         internal static void RefreshBoundRows()
         {
             objectCounts.Clear();
-            foreach (KeyValuePair<HierarchyViewItem, GameObject> pair in boundItems)
-                ApplyStyle(pair.Key, pair.Value);
+            var staleItems = new List<KeyValuePair<HierarchyViewItem, GameObject>>();
+            // Binding callbacks may run as Unity rebuilds the hierarchy; use a snapshot.
+            var snapshot = new List<KeyValuePair<HierarchyViewItem, GameObject>>(boundItems);
+            foreach (KeyValuePair<HierarchyViewItem, GameObject> pair in snapshot)
+            {
+                if (pair.Key == null || pair.Value == null ||
+                    pair.Key.RowContainer == null || pair.Key.RowContainer.panel == null)
+                {
+                    staleItems.Add(pair);
+                    continue;
+                }
+
+                if (boundItems.TryGetValue(pair.Key, out GameObject current) &&
+                    current == pair.Value)
+                    ApplyStyle(pair.Key, current);
+            }
+
+            foreach (KeyValuePair<HierarchyViewItem, GameObject> staleItem in staleItems)
+            {
+                if (staleItem.Key != null &&
+                    boundItems.TryGetValue(staleItem.Key, out GameObject current) &&
+                    current == staleItem.Value)
+                {
+                    boundItems.Remove(staleItem.Key);
+                    originalIcons.Remove(staleItem.Key);
+                }
+            }
             EditorApplication.RepaintHierarchyWindow();
         }
 
         private static void OnBindView(HierarchyWindow window, HierarchyView view)
         {
+            if (view == null)
+                return;
+
             StyleSheet sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(StylePath);
             if (sheet != null)
                 view.styleSheets.Add(sheet);
@@ -55,7 +83,11 @@ namespace Whitemount.WMFolderColors.Editor
         private static void OnBindViewItem(HierarchyWindow window, HierarchyView view,
             HierarchyViewItem item)
         {
-            originalIcons[item] = item.Icon.style.backgroundImage;
+            if (item == null)
+                return;
+
+            if (item.Icon != null)
+                originalIcons[item] = item.Icon.style.backgroundImage;
 
             GameObject gameObject = null;
             if (item.Handler is HierarchyGameObjectHandler handler)
@@ -72,6 +104,9 @@ namespace Whitemount.WMFolderColors.Editor
         private static void OnUnbindViewItem(HierarchyWindow window, HierarchyView view,
             HierarchyViewItem item)
         {
+            if (item == null)
+                return;
+
             RestoreIcon(item);
             originalIcons.Remove(item);
             boundItems.Remove(item);
@@ -79,6 +114,11 @@ namespace Whitemount.WMFolderColors.Editor
 
         private static void ApplyStyle(HierarchyViewItem item, GameObject gameObject)
         {
+            // Unity can unbind or recycle a row while hierarchy/undo callbacks are pending.
+            if (item == null || item.Icon == null || item.RowContainer == null ||
+                item.Name == null || item.RightCustomContainer == null)
+                return;
+
             HierarchyFolderDatabase database = HierarchyFolderDatabase.instance;
             bool isFolder = database.TryGet(gameObject,
                 out HierarchyFolderDatabase.Entry own);
@@ -87,7 +127,7 @@ namespace Whitemount.WMFolderColors.Editor
             {
                 bool expanded = item.View != null && item.View.IsExpanded(item.Node);
                 Texture source = EditorGUIUtility.IconContent(
-                    expanded ? "FolderOpened Icon" : "Folder Icon").image;
+                    expanded ? "FolderOpened Icon" : "Folder Icon")?.image;
                 Texture2D icon = own.HasColor
                     ? FolderIconFactory.Get(own.Appearance, source) ?? source as Texture2D
                     : source as Texture2D;
@@ -120,7 +160,7 @@ namespace Whitemount.WMFolderColors.Editor
                     row.style.backgroundImage =
                         new StyleBackground(FolderSwatchTextureFactory.Get(appearance));
                     row.style.unityBackgroundImageTintColor =
-                        new Color(1f, 1f, 1f, 0.68f);
+                        new Color(1f, 1f, 1f, 0.42f);
                     item.Name.style.unityFontStyleAndWeight = FontStyle.Bold;
                     if (EditorGUIUtility.isProSkin)
                         item.Name.style.color = Color.white;
@@ -129,7 +169,7 @@ namespace Whitemount.WMFolderColors.Editor
                 {
                     row.AddToClassList(ChildClass);
                     Color childColor = appearance.Primary;
-                    childColor.a = 0.22f;
+                    childColor.a = 0.12f;
                     row.style.backgroundColor = childColor;
                 }
             }
@@ -192,7 +232,8 @@ namespace Whitemount.WMFolderColors.Editor
 
         private static void RestoreIcon(HierarchyViewItem item)
         {
-            if (originalIcons.TryGetValue(item, out StyleBackground icon))
+            if (item != null && item.Icon != null &&
+                originalIcons.TryGetValue(item, out StyleBackground icon))
                 item.Icon.style.backgroundImage = icon;
         }
 
@@ -242,6 +283,13 @@ namespace Whitemount.WMFolderColors.Editor
             HierarchyFolderDatabase.Entry own, out FolderAppearance appearance,
             out bool header)
         {
+            if (transform == null)
+            {
+                appearance = default;
+                header = false;
+                return false;
+            }
+
             if (isFolder && own.HasColor)
             {
                 appearance = own.Appearance;
@@ -269,7 +317,7 @@ namespace Whitemount.WMFolderColors.Editor
         private static void DrawBackground(Rect row, FolderAppearance appearance,
             bool header)
         {
-            float alpha = header ? 0.56f : 0.24f;
+            float alpha = header ? 0.38f : 0.12f;
             if (!header || appearance.Fill == FolderFill.Solid)
             {
                 Color color = !header && appearance.Fill != FolderFill.Solid
